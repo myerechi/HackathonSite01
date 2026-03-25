@@ -1,0 +1,116 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.content {
+  text-align: center;
+  z-index: 10;
+}
+
+.code {
+  font-size: 120px;
+  font-weight: 900;
+  margin: 0;
+  background: linear-gradient(135deg, #6366F1, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: float 3s ease-in-out infinite;
+  letter-spacing: -2px;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #E5E7EB;
+  margin: 30px 0 15px;
+}
+
+.message {
+  font-size: 16px;
+  color: #9CA3AF;
+  margin: 0 0 40px;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.button {
+  padding: 14px 40px;
+  background: linear-gradient(135deg, #6366F1, #EC4899);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+}
+
+.button:active {
+  transform: translateY(-1px);
+}
+
+.animation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.float1,
+.float2 {
+  position: absolute;
+  font-size: 80px;
+  animation: floatAnimation 6s ease-in-out infinite;
+}
+
+.float1 {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.float2 {
+  bottom: 20%;
+  right: 10%;
+  animation-delay: 1s;
+}
+
+@keyframes floatAnimation {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-40px) rotate(10deg);
+    opacity: 0.7;
+  }
+}

@@ -1,0 +1,95 @@
+.container {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  padding: 30px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #E5E7EB;
+  margin: 0 0 12px 0;
+}
+
+.description {
+  color: #D1D5DB;
+  line-height: 1.7;
+  margin: 0 0 24px 0;
+}
+
+.limits {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.limitsTitle {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #A5B4FC;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.5px;
+}
+
+.limitsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.limitsList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label {
+  color: #9CA3AF;
+  font-weight: 500;
+}
+
+.value {
+  color: #6366F1;
+  font-weight: 700;
+  background: rgba(99, 102, 241, 0.1);
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.note {
+  padding: 20px;
+  background: rgba(99, 102, 241, 0.05);
+  border-left: 4px solid #6366F1;
+  border-radius: 8px;
+}
+
+.noteText {
+  color: #D1D5DB;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.noteText strong {
+  color: #E5E7EB;
+}

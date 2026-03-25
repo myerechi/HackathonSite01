@@ -1,0 +1,161 @@
+.section {
+  animation: fadeIn 0.5s ease;
+  padding: 40px;
+  background: rgba(31, 41, 55, 0.5);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 8px;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #E5E7EB;
+  margin-bottom: 8px;
+}
+
+.updated {
+  color: #9CA3AF;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 8px;
+  margin-bottom: 28px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #E5E7EB;
+  background: rgba(99, 102, 241, 0.1);
+  border-bottom: 2px solid rgba(99, 102, 241, 0.2);
+  font-size: 0.9rem;
+}
+
+.tr {
+  border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+  transition: all 0.2s ease;
+}
+
+.tr:hover {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.rank1 {
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.rank2 {
+  background: rgba(156, 163, 175, 0.05);
+}
+
+.rank3 {
+  background: rgba(217, 119, 6, 0.05);
+}
+
+.td {
+  padding: 12px 16px;
+  color: #D1D5DB;
+  font-size: 0.95rem;
+}
+
+.badge {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.score {
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6366F1 0%, #EC4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.artifacts {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.artifactTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #E5E7EB;
+  margin-bottom: 20px;
+}
+
+.artifactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.artifactCard {
+  padding: 16px;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.artifactCard:hover {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateY(-4px);
+}
+
+.artifactRank {
+  font-weight: 600;
+  color: #E5E7EB;
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+}
+
+.artifactLinks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.artifactLink {
+  flex: 1;
+  min-width: 80px;
+  padding: 8px 12px;
+  color: #BFDBFE;
+  border: 1px solid rgba(191, 219, 254, 0.3);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.artifactLink:hover {
+  background: rgba(191, 219, 254, 0.1);
+  border-color: rgba(191, 219, 254, 0.6);
+  color: #DBEAFE;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
