@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Team } from '../../data/types';
-import { getTeams, addTeam } from '../../data/loaders/loadInitialData';
-import { LoadingState, EmptyState } from '../../shared/ui';
+import { Team } from '@data/types';
+import { getTeams, addTeam } from '@data/loaders/loadInitialData';
+import { LoadingState, EmptyState } from '@shared/ui';
 import styles from './CampPage.module.css';
 
 export function CampPage() {
@@ -23,11 +23,9 @@ export function CampPage() {
   const [success, setSuccess] = useState('');
 
   useEffect(() => {
-    setTimeout(() => {
-      const allTeams = getTeams(hackathonFilter || undefined);
-      setTeams(allTeams);
-      setLoading(false);
-    }, 300);
+    const allTeams = getTeams(hackathonFilter || undefined);
+    setTeams(allTeams);
+    setLoading(false);
   }, [hackathonFilter]);
 
   const roleOptions = ['Frontend', 'Backend', 'ML Engineer', 'Designer', 'PM', 'DevOps'];

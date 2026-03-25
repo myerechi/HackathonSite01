@@ -1,14 +1,12 @@
-import { HackathonDetail, Team } from '../../../../data/types';
-import { getTeams } from '../../../../data/loaders/loadInitialData';
-import { EmptyState } from '../../../../shared/ui';
+import { getTeams } from '@data/loaders/loadInitialData';
+import { EmptyState } from '@shared/ui';
 import styles from './TeamsSection.module.css';
 
 interface TeamsSectionProps {
-  detail: HackathonDetail;
   slug: string;
 }
 
-export function TeamsSection({ detail, slug }: TeamsSectionProps) {
+export function TeamsSection({ slug }: TeamsSectionProps) {
   const teams = getTeams(slug);
 
   return (

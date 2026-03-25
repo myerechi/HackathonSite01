@@ -1,5 +1,16 @@
-export function formatDate(dateString: string): string {
+function parseValidDate(dateString: string): Date | null {
   const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) {
+    return null;
+  }
+
+  return date;
+}
+
+export function formatDate(dateString: string): string {
+  const date = parseValidDate(dateString);
+  if (!date) return '날짜 정보 없음';
+
   return date.toLocaleString('ko-KR', {
     year: 'numeric',
     month: '2-digit',
@@ -10,7 +21,9 @@ export function formatDate(dateString: string): string {
 }
 
 export function formatDateShort(dateString: string): string {
-  const date = new Date(dateString);
+  const date = parseValidDate(dateString);
+  if (!date) return '날짜 정보 없음';
+
   return date.toLocaleString('ko-KR', {
     year: 'numeric',
     month: '2-digit',
@@ -19,7 +32,9 @@ export function formatDateShort(dateString: string): string {
 }
 
 export function formatTime(dateString: string): string {
-  const date = new Date(dateString);
+  const date = parseValidDate(dateString);
+  if (!date) return '-';
+
   return date.toLocaleString('ko-KR', {
     hour: '2-digit',
     minute: '2-digit',
@@ -28,7 +43,9 @@ export function formatTime(dateString: string): string {
 
 export function timeUntilDeadline(dateString: string): string {
   const now = new Date();
-  const deadline = new Date(dateString);
+  const deadline = parseValidDate(dateString);
+  if (!deadline) return '일정 미정';
+
   const diff = deadline.getTime() - now.getTime();
 
   if (diff < 0) return '마감됨';

@@ -1,24 +1,56 @@
 import { useState, useEffect } from 'react';
-import { Leaderboard } from '../../data/types';
-import { LoadingState, EmptyState } from '../../shared/ui';
-import { formatDate } from '../../shared/utils/date';
+import { useSearchParams } from 'react-router-dom';
+import { Leaderboard } from '@data/types';
+import { getLeaderboards } from '@data/loaders/loadInitialData';
+import { LoadingState, EmptyState } from '@shared/ui';
+import { formatDate } from '@shared/utils/date';
 import styles from './RankingsPage.module.css';
 
 export function RankingsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [leaderboards, setLeaderboards] = useState<Leaderboard[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedHackathon, setSelectedHackathon] = useState<string | null>(null);
+  const requestedHackathon = searchParams.get('hackathon');
 
   useEffect(() => {
-    setTimeout(() => {
-      const data = JSON.parse(localStorage.getItem('leaderboards') || '[]');
-      setLeaderboards(Array.isArray(data) ? data : [data]);
-      if (data.length > 0) {
-        setSelectedHackathon(data[0].hackathonSlug);
-      }
-      setLoading(false);
-    }, 300);
+    const data = getLeaderboards();
+    setLeaderboards(data);
+    setLoading(false);
   }, []);
+
+  useEffect(() => {
+    if (loading) {
+      return;
+    }
+
+    if (leaderboards.length === 0) {
+      if (selectedHackathon !== null) {
+        setSelectedHackathon(null);
+      }
+      return;
+    }
+
+    const hasSelectedHackathon = Boolean(
+      selectedHackathon && leaderboards.some((leaderboard) => leaderboard.hackathonSlug === selectedHackathon),
+    );
+
+    if (!hasSelectedHackathon) {
+      const fallbackHackathon =
+        requestedHackathon && leaderboards.some((leaderboard) => leaderboard.hackathonSlug === requestedHackathon)
+          ? requestedHackathon
+          : leaderboards[0].hackathonSlug;
+
+      setSelectedHackathon(fallbackHackathon);
+      return;
+    }
+
+    if (selectedHackathon && requestedHackathon !== selectedHackathon) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.set('hackathon', selectedHackathon);
+      setSearchParams(nextParams, { replace: true });
+    }
+  }, [leaderboards, loading, requestedHackathon, searchParams, selectedHackathon, setSearchParams]);
 
   if (loading) return <LoadingState />;
 
@@ -47,6 +79,7 @@ export function RankingsPage() {
             <button
               key={lb.hackathonSlug}
               className={`${styles.tab} ${selectedHackathon === lb.hackathonSlug ? styles.active : ''}`}
+              aria-pressed={selectedHackathon === lb.hackathonSlug}
               onClick={() => setSelectedHackathon(lb.hackathonSlug)}
             >
               {lb.hackathonSlug}
@@ -72,8 +105,8 @@ export function RankingsPage() {
                 </tr>
               </thead>
               <tbody>
-                {currentLeaderboard.entries.map((entry, index) => (
-                  <tr key={index} className={`${styles.row} ${styles[`rank${entry.rank}`]}`}>
+                {currentLeaderboard.entries.map((entry) => (
+                  <tr key={`${entry.teamName}-${entry.submittedAt}`} className={`${styles.row} ${styles[`rank${entry.rank}`]}`}>
                     <td className={styles.col1}>
                       <div className={styles.rankBadge}>
                         {entry.rank === 1 && '🥇'}
@@ -92,7 +125,7 @@ export function RankingsPage() {
                     </td>
                     <td className={styles.col3}>
                       <div className={styles.scoreDisplay}>
-                        <span className={styles.score}>{entry.score.toFixed(2)}</span>
+                        <span className={styles.score}>{Number(entry.score).toFixed(2)}</span>
                       </div>
                     </td>
                     <td className={styles.col4}>
@@ -125,7 +158,7 @@ export function RankingsPage() {
               <div className={styles.artifactsList}>
                 {currentLeaderboard.entries.slice(0, 3).map((entry, index) => (
                   entry.artifacts && (
-                    <div key={index} className={styles.artifactCard}>
+                    <div key={`${entry.teamName}-${entry.submittedAt}`} className={styles.artifactCard}>
                       <div className={styles.artifactRank}>
                         {index === 0 && '🥇'}
                         {index === 1 && '🥈'}
@@ -133,7 +166,7 @@ export function RankingsPage() {
                       </div>
                       <h4 className={styles.artifactTeam}>{entry.teamName}</h4>
                       <p className={styles.artifactScore}>
-                        {entry.score.toFixed(2)}점
+                        {Number(entry.score).toFixed(2)}점
                       </p>
                       <div className={styles.artifactLinks}>
                         {entry.artifacts.webUrl && (

@@ -1,5 +1,5 @@
-import { HackathonDetail } from '../../../../data/types';
-import { formatCurrency } from '../../../../shared/utils/date';
+import { HackathonDetail } from '@data/types';
+import { formatCurrency } from '@shared/utils/date';
 import styles from './PrizeSection.module.css';
 
 interface PrizeSectionProps {

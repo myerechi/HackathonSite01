@@ -71,7 +71,7 @@
 
 .description {
   font-size: 16px;
-  color: #9CA3AF;
+  color: #D1D5DB;
   margin: 0;
   line-height: 1.7;
 }
@@ -222,7 +222,7 @@
 
 .ctaCard p {
   font-size: 15px;
-  color: #9CA3AF;
+  color: #D1D5DB;
   margin: 0 0 30px 0;
   flex: 1;
   line-height: 1.6;
@@ -394,7 +394,7 @@
 
 .statLabel {
   font-size: 16px;
-  color: #9CA3AF;
+  color: #D1D5DB;
   font-weight: 500;
 }
 

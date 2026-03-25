@@ -1,4 +1,4 @@
-import { HackathonDetail } from '../../../../data/types';
+import { HackathonDetail } from '@data/types';
 import styles from './EvalSection.module.css';
 
 interface EvalSectionProps {

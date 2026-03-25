@@ -38,7 +38,7 @@
 
 .subtitle {
   font-size: 18px;
-  color: #9CA3AF;
+  color: #D1D5DB;
   margin: 0;
 }
 
@@ -55,7 +55,7 @@
   padding: 10px 20px;
   background: rgba(31, 41, 55, 0.6);
   border: 1px solid rgba(99, 102, 241, 0.2);
-  color: #9CA3AF;
+  color: #D1D5DB;
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
@@ -68,6 +68,12 @@
   border-color: rgba(99, 102, 241, 0.5);
   color: #D1D5DB;
   background: rgba(99, 102, 241, 0.1);
+}
+
+.tab:focus-visible,
+.artifactLink:focus-visible {
+  outline: 2px solid #6366F1;
+  outline-offset: 2px;
 }
 
 .tab.active {
@@ -94,7 +100,7 @@
 
 .updatedInfo {
   text-align: center;
-  color: #9CA3AF;
+  color: #D1D5DB;
   font-size: 13px;
   margin-bottom: 20px;
   font-weight: 500;

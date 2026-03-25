@@ -1,35 +1,55 @@
-import { useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Hackathon } from '../../data/types';
-import { getHackathons } from '../../data/loaders/loadInitialData';
-import { LoadingState, EmptyState } from '../../shared/ui';
-import { formatDateShort, getStatusLabel } from '../../shared/utils/date';
+import { Hackathon } from '@data/types';
+import { getHackathons } from '@data/loaders/loadInitialData';
+import { LoadingState, EmptyState } from '@shared/ui';
+import { formatDateShort, getStatusLabel } from '@shared/utils/date';
 import styles from './HackathonsPage.module.css';
 
 type StatusFilter = 'all' | 'upcoming' | 'ongoing' | 'ended';
 
 export function HackathonsPage() {
   const [hackathons, setHackathons] = useState<Hackathon[]>([]);
-  const [filteredHackathons, setFilteredHackathons] = useState<Hackathon[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    setTimeout(() => {
-      const data = getHackathons();
-      setHackathons(data);
-      setFilteredHackathons(data);
-      setLoading(false);
-    }, 300);
+    const data = getHackathons();
+    setHackathons(data);
+    setLoading(false);
   }, []);
 
-  useEffect(() => {
-    if (statusFilter === 'all') {
-      setFilteredHackathons(hackathons);
-    } else {
-      setFilteredHackathons(hackathons.filter(h => h.status === statusFilter));
-    }
-  }, [statusFilter, hackathons]);
+  const allTags = useMemo(
+    () => Array.from(new Set(hackathons.flatMap((hackathon) => hackathon.tags))).sort((a, b) => a.localeCompare(b, 'ko')),
+    [hackathons],
+  );
+
+  const filteredHackathons = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return hackathons.filter((hackathon) => {
+      const matchesStatus = statusFilter === 'all' || hackathon.status === statusFilter;
+      const matchesTags =
+        selectedTags.length === 0
+        || selectedTags.some((selectedTag) => hackathon.tags.some((tag) => tag.toLowerCase() === selectedTag.toLowerCase()));
+
+      if (!query) {
+        return matchesStatus && matchesTags;
+      }
+
+      const searchableText = `${hackathon.title} ${hackathon.tags.join(' ')}`.toLowerCase();
+      const matchesSearch = searchableText.includes(query);
+      return matchesStatus && matchesTags && matchesSearch;
+    });
+  }, [hackathons, searchQuery, selectedTags, statusFilter]);
+
+  const toggleTag = (tag: string) => {
+    setSelectedTags((current) =>
+      current.includes(tag) ? current.filter((item) => item !== tag) : [...current, tag],
+    );
+  };
 
   if (loading) return <LoadingState />;
 
@@ -63,6 +83,40 @@ export function HackathonsPage() {
             </button>
           ))}
         </div>
+
+        <div className={styles.searchBox}>
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="제목 또는 태그로 검색하세요"
+            className={styles.searchInput}
+            aria-label="해커톤 검색"
+          />
+        </div>
+
+        {allTags.length > 0 && (
+          <div className={styles.tagSection}>
+            <h4 className={styles.tagTitle}>태그 필터</h4>
+            <div className={styles.tagButtons}>
+              {allTags.map((tag) => {
+                const isActive = selectedTags.includes(tag);
+
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    className={`${styles.tagBtn} ${isActive ? styles.activeTag : ''}`}
+                    onClick={() => toggleTag(tag)}
+                    aria-pressed={isActive}
+                  >
+                    #{tag}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {filteredHackathons.length === 0 ? (

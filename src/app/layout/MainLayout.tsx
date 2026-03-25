@@ -1,10 +1,8 @@
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import { TopNav } from './TopNav';
 import styles from './MainLayout.module.css';
 
 export function MainLayout() {
-  const location = useLocation();
-
   return (
     <div className={styles.container}>
       <TopNav />

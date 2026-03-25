@@ -1,18 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Hackathon } from '../../data/types';
-import { getHackathons } from '../../data/loaders/loadInitialData';
+import { Hackathon } from '@data/types';
+import { getHackathons } from '@data/loaders/loadInitialData';
 import styles from './HomePage.module.css';
 
 export function HomePage() {
   const [hackathons, setHackathons] = useState<Hackathon[]>([]);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setTimeout(() => {
-      setHackathons(getHackathons());
-      setLoading(false);
-    }, 300);
+    setHackathons(getHackathons());
   }, []);
 
   const ongoingHackathons = hackathons.filter(h => h.status === 'ongoing').slice(0, 2);

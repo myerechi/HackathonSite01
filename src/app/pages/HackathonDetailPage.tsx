@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Hackathon, HackathonDetail } from '../../data/types';
-import { getHackathons, getHackathonDetails } from '../../data/loaders/loadInitialData';
-import { LoadingState, ErrorState, EmptyState } from '../../shared/ui';
+import { Hackathon, HackathonDetail } from '@data/types';
+import { getHackathons, getHackathonDetails } from '@data/loaders/loadInitialData';
+import { LoadingState, ErrorState } from '@shared/ui';
 import { OverviewSection } from '../features/detail/sections/OverviewSection';
 import { TeamsSection } from '../features/detail/sections/TeamsSection';
 import { EvalSection } from '../features/detail/sections/EvalSection';
@@ -23,26 +23,30 @@ export function HackathonDetailPage() {
   const [activeSection, setActiveSection] = useState<string>('overview');
 
   useEffect(() => {
-    setTimeout(() => {
-      if (!slug) {
-        setError('Invalid hackathon slug');
-        setLoading(false);
-        return;
-      }
-
-      const hackathonData = getHackathons().find(h => h.slug === slug);
-      const detailData = getHackathonDetails(slug);
-
-      if (!hackathonData || !detailData) {
-        setError('해커톤을 찾을 수 없습니다');
-        setLoading(false);
-        return;
-      }
-
-      setHackathon(hackathonData);
-      setDetail(detailData);
+    if (!slug) {
+      setError('Invalid hackathon slug');
       setLoading(false);
-    }, 300);
+      return;
+    }
+
+    const hackathonData = getHackathons().find(h => h.slug === slug);
+    const detailData = getHackathonDetails(slug);
+
+    if (!hackathonData) {
+      setError('해커톤을 찾을 수 없습니다');
+      setLoading(false);
+      return;
+    }
+
+    if (!detailData) {
+      setError('이 해커톤의 상세 정보는 아직 제공되지 않습니다');
+      setLoading(false);
+      return;
+    }
+
+    setHackathon(hackathonData);
+    setDetail(detailData);
+    setLoading(false);
   }, [slug]);
 
   if (loading) return <LoadingState />;
@@ -81,19 +85,21 @@ export function HackathonDetailPage() {
       </div>
 
       {/* Section Navigation */}
-      <nav className={styles.sectionNav}>
+      <nav className={styles.sectionNav} aria-label="상세 섹션 탐색">
         <div className={styles.navScroll}>
           {sections.map(section => (
             <button
               key={section.id}
+              type="button"
               className={`${styles.navBtn} ${activeSection === section.id ? styles.active : ''}`}
+              aria-pressed={activeSection === section.id}
               onClick={() => {
                 setActiveSection(section.id);
                 const element = document.getElementById(section.id);
                 element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
             >
-              <span className={styles.navIcon}>{section.icon}</span>
+              <span className={styles.navIcon} aria-hidden="true">{section.icon}</span>
               {section.label}
             </button>
           ))}
@@ -109,7 +115,7 @@ export function HackathonDetailPage() {
 
         <section id="teams" className={styles.section}>
           <h2 className={styles.sectionTitle}>👥 팀</h2>
-          <TeamsSection slug={slug!} detail={detail} />
+          <TeamsSection slug={slug!} />
         </section>
 
         <section id="eval" className={styles.section}>
@@ -139,7 +145,7 @@ export function HackathonDetailPage() {
 
         <section id="leaderboard" className={styles.section}>
           <h2 className={styles.sectionTitle}>📊 리더보드</h2>
-          <LeaderboardSection slug={slug!} detail={detail} />
+          <LeaderboardSection slug={slug!} />
         </section>
       </div>
     </div>

@@ -1,5 +1,5 @@
-import { HackathonDetail } from '../../../../data/types';
-import { formatDate } from '../../../../shared/utils/date';
+import { HackathonDetail } from '@data/types';
+import { formatDate } from '@shared/utils/date';
 import styles from './ScheduleSection.module.css';
 
 interface ScheduleSectionProps {
